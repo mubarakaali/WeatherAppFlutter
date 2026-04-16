@@ -37,7 +37,8 @@ class HomeViewModel extends ChangeNotifier {
       _errorMessage = null;
     } on CityNotFoundException {
       _bundle = null;
-      _errorMessage = 'We could not find that city. Check spelling and try again.';
+      _errorMessage =
+          'We could not find that city. Check spelling and try again.';
     } on NoInternetException {
       _bundle = null;
       _errorMessage =

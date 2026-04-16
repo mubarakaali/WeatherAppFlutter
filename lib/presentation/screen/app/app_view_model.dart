@@ -15,7 +15,7 @@ class AppViewModel extends ChangeNotifier {
   }) : _loadSettings = loadSettings,
        _saveUseCelsius = saveUseCelsius,
        _saveThemeMode = saveThemeMode,
-  _toggleSavedCity = toggleSavedCity;
+       _toggleSavedCity = toggleSavedCity;
 
   final LoadSettingsUseCase _loadSettings;
   final SaveUseCelsiusUseCase _saveUseCelsius;

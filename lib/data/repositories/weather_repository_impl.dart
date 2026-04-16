@@ -15,19 +15,18 @@ class WeatherRepositoryImpl implements WeatherRepository {
 
   @override
   Future<WeatherBundle> fetchWeatherByCity(String cityName) async {
-    final Map<String, dynamic> location =
-        await _remoteDataSource.getLocationByCity(cityName.trim());
+    final Map<String, dynamic> location = await _remoteDataSource
+        .getLocationByCity(cityName.trim());
     final double lat = (location['lat'] as num).toDouble();
     final double lon = (location['lon'] as num).toDouble();
     final String resolvedCityName =
         (location['name'] as String?) ?? cityName.trim();
 
-    final List<Map<String, dynamic>> responses = await Future.wait(
-      <Future<Map<String, dynamic>>>[
-        _remoteDataSource.getCurrentWeather(lat, lon),
-        _remoteDataSource.getForecast5(lat, lon),
-      ],
-    );
+    final List<Map<String, dynamic>> responses =
+        await Future.wait(<Future<Map<String, dynamic>>>[
+          _remoteDataSource.getCurrentWeather(lat, lon),
+          _remoteDataSource.getForecast5(lat, lon),
+        ]);
 
     final current = _mapper.mapCurrentWeather(
       responses[0],

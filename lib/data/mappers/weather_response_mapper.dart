@@ -44,8 +44,10 @@ class WeatherResponseMapper {
     for (final dynamic item in list) {
       final Map<String, dynamic> map = item as Map<String, dynamic>;
       final int dt = (map['dt'] as num).toInt();
-      final DateTime utc =
-          DateTime.fromMillisecondsSinceEpoch(dt * 1000, isUtc: true);
+      final DateTime utc = DateTime.fromMillisecondsSinceEpoch(
+        dt * 1000,
+        isUtc: true,
+      );
       final DateTime local = utc.add(Duration(seconds: timezoneOffsetSeconds));
       final String key =
           '${local.year.toString().padLeft(4, '0')}-'
@@ -75,9 +77,13 @@ class WeatherResponseMapper {
         }
 
         final int dt = (entry['dt'] as num).toInt();
-        final DateTime utc =
-            DateTime.fromMillisecondsSinceEpoch(dt * 1000, isUtc: true);
-        final DateTime local = utc.add(Duration(seconds: timezoneOffsetSeconds));
+        final DateTime utc = DateTime.fromMillisecondsSinceEpoch(
+          dt * 1000,
+          isUtc: true,
+        );
+        final DateTime local = utc.add(
+          Duration(seconds: timezoneOffsetSeconds),
+        );
         final int distance = (local.hour - 12).abs();
         if (distance < bestNoonDistance) {
           bestNoonDistance = distance;
@@ -113,7 +119,10 @@ class WeatherResponseMapper {
   String _capitalizeWords(String input) {
     return input
         .split(' ')
-        .map((String w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
+        .map(
+          (String w) =>
+              w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}',
+        )
         .join(' ');
   }
 

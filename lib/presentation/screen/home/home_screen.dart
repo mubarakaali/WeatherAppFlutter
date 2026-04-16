@@ -56,7 +56,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final HomeViewModel vm = widget.homeViewModel;
     final settings = widget.appViewModel.settings;
     final WeatherData? current = vm.bundle?.current;
-    final List<DailyForecast> forecast = vm.bundle?.forecast ?? <DailyForecast>[];
+    final List<DailyForecast> forecast =
+        vm.bundle?.forecast ?? <DailyForecast>[];
 
     return Scaffold(
       appBar: AppBar(title: const Text('Smart Weather')),
@@ -65,7 +66,8 @@ class _HomeScreenState extends State<HomeScreen> {
           Navigator.of(context).pop();
           final String? selected = await Navigator.of(context).push<String>(
             MaterialPageRoute<String>(
-              builder: (_) => SavedCitiesScreen(appViewModel: widget.appViewModel),
+              builder: (_) =>
+                  SavedCitiesScreen(appViewModel: widget.appViewModel),
             ),
           );
           if (selected != null) {
@@ -92,15 +94,13 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: <Widget>[
-            WeatherSearchBar(
-              controller: _controller,
-              onSearch: vm.fetchByCity,
-            ),
+            WeatherSearchBar(controller: _controller, onSearch: vm.fetchByCity),
             const SizedBox(height: 12),
             if (current != null)
               SaveCityButton(
                 isSaved: widget.appViewModel.isCitySaved(current.cityName),
-                onPressed: () => widget.appViewModel.toggleSavedCity(current.cityName),
+                onPressed: () =>
+                    widget.appViewModel.toggleSavedCity(current.cityName),
               ),
             const SizedBox(height: 8),
             Expanded(
@@ -144,15 +144,9 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     return ListView(
       children: <Widget>[
-        CurrentWeatherCard(
-          weather: current,
-          useCelsius: useCelsius,
-        ),
+        CurrentWeatherCard(weather: current, useCelsius: useCelsius),
         const SizedBox(height: 16),
-        Text(
-          '5-Day Forecast',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
+        Text('5-Day Forecast', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
         SizedBox(
           height: 150,
@@ -161,10 +155,8 @@ class _HomeScreenState extends State<HomeScreen> {
             itemCount: forecast.length,
             separatorBuilder: (BuildContext context, int index) =>
                 const SizedBox(width: 12),
-            itemBuilder: (_, int index) => ForecastCard(
-              day: forecast[index],
-              useCelsius: useCelsius,
-            ),
+            itemBuilder: (_, int index) =>
+                ForecastCard(day: forecast[index], useCelsius: useCelsius),
           ),
         ),
         const SizedBox(height: 16),
@@ -173,10 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 8),
-        TemperatureChart(
-          forecast: forecast,
-          useCelsius: useCelsius,
-        ),
+        TemperatureChart(forecast: forecast, useCelsius: useCelsius),
       ],
     );
   }

@@ -4,11 +4,7 @@ import '../../../../domain/entities/daily_forecast.dart';
 import '../../../../models/weather_formatters.dart';
 
 class ForecastCard extends StatelessWidget {
-  const ForecastCard({
-    super.key,
-    required this.day,
-    required this.useCelsius,
-  });
+  const ForecastCard({super.key, required this.day, required this.useCelsius});
 
   final DailyForecast day;
   final bool useCelsius;
@@ -29,11 +25,12 @@ class ForecastCard extends StatelessWidget {
                 day.iconUrl,
                 width: 40,
                 height: 40,
-                errorBuilder: (
-                  BuildContext context,
-                  Object error,
-                  StackTrace? stackTrace,
-                ) => const Icon(Icons.cloud_outlined),
+                errorBuilder:
+                    (
+                      BuildContext context,
+                      Object error,
+                      StackTrace? stackTrace,
+                    ) => const Icon(Icons.cloud_outlined),
               ),
               const SizedBox(height: 6),
               Text(

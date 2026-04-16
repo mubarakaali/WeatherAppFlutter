@@ -8,7 +8,8 @@ import '../../core/constants/api_constants.dart';
 import '../../domain/exceptions/app_exceptions.dart';
 
 class WeatherRemoteDataSource {
-  WeatherRemoteDataSource({http.Client? client}) : _client = client ?? http.Client();
+  WeatherRemoteDataSource({http.Client? client})
+    : _client = client ?? http.Client();
 
   final http.Client _client;
 
@@ -88,7 +89,9 @@ class WeatherRemoteDataSource {
     _log('$label start');
     int part = 1;
     for (int i = 0; i < pretty.length; i += chunkSize) {
-      final int end = (i + chunkSize < pretty.length) ? i + chunkSize : pretty.length;
+      final int end = (i + chunkSize < pretty.length)
+          ? i + chunkSize
+          : pretty.length;
       _log('$label part=$part: ${pretty.substring(i, end)}');
       part++;
     }

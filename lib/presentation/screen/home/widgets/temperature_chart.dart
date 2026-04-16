@@ -24,11 +24,14 @@ class TemperatureChart extends StatelessWidget {
     }
     final List<double> values = forecast
         .map(
-          (DailyForecast day) => useCelsius ? day.maxTempC : celsiusToFahrenheit(day.maxTempC),
+          (DailyForecast day) =>
+              useCelsius ? day.maxTempC : celsiusToFahrenheit(day.maxTempC),
         )
         .toList();
-    final double minY = values.reduce((double a, double b) => a < b ? a : b) - 2;
-    final double maxY = values.reduce((double a, double b) => a > b ? a : b) + 2;
+    final double minY =
+        values.reduce((double a, double b) => a < b ? a : b) - 2;
+    final double maxY =
+        values.reduce((double a, double b) => a > b ? a : b) + 2;
     return SizedBox(
       height: 240,
       child: LineChart(
@@ -38,11 +41,17 @@ class TemperatureChart extends StatelessWidget {
           gridData: FlGridData(show: true, drawVerticalLine: false),
           borderData: FlBorderData(
             show: true,
-            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
           ),
           titlesData: FlTitlesData(
-            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            rightTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
+            topTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
@@ -53,7 +62,10 @@ class TemperatureChart extends StatelessWidget {
                   }
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: Text(forecast[index].label, style: const TextStyle(fontSize: 11)),
+                    child: Text(
+                      forecast[index].label,
+                      style: const TextStyle(fontSize: 11),
+                    ),
                   );
                 },
               ),

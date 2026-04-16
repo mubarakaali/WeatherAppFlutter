@@ -21,7 +21,10 @@ class CurrentWeatherCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(weather.cityName, style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              weather.cityName,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: 8),
             Row(
               children: <Widget>[
@@ -29,11 +32,12 @@ class CurrentWeatherCard extends StatelessWidget {
                   weather.iconUrl,
                   width: 72,
                   height: 72,
-                  errorBuilder: (
-                    BuildContext context,
-                    Object error,
-                    StackTrace? stackTrace,
-                  ) => const Icon(Icons.wb_cloudy_outlined, size: 64),
+                  errorBuilder:
+                      (
+                        BuildContext context,
+                        Object error,
+                        StackTrace? stackTrace,
+                      ) => const Icon(Icons.wb_cloudy_outlined, size: 64),
                 ),
                 const SizedBox(width: 12),
                 Column(
