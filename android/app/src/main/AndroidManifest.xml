@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Network calls to OpenWeatherMap require this permission on Android. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="weatherapp"
+        android:label="Smart Weather"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

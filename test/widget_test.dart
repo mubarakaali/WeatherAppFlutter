@@ -7,11 +7,11 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:weatherapp/main.dart';
+import 'package:weatherapp/models/weather_models.dart';
 
 void main() {
   test('Temperature conversion utility works', () {
-    expect(cToF(0), 32);
+    expect(celsiusToFahrenheit(0), 32);
     expect(formatTemperature(10, true), '10.0°C');
     expect(formatTemperature(10, false), '50.0°F');
   });
